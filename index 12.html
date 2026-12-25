@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ستۆدیۆی دروستکردنی بانگهێشتنامە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Almarai:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;600;700&family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&family=El+Messiri:wght@400;700&family=Great+Vibes&family=Lalezar&family=Mirza:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Pacifico&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@400;700&family=Sacramento&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+    background: #0d131f;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 90px;
+  }
+
+  /* Toolbar */
+  #font-toolbar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    background: rgba(18, 24, 38, 0.96);
+    border: 1.5px solid #d4af37;
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+    width: 94%;
+    max-width: 440px;
+    touch-action: none;
+  }
+  #toolbar-drag {
+    cursor: grab;
+    color: #d4af37;
+    font-size: 18px;
+    padding: 2px 6px;
+    user-select: none;
+  }
+  #font-toolbar button, #font-toolbar select {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  #font-toolbar button:active { background: #d4af37; color: #000; }
+  #font-size-display { font-size: 12px; color: #f3e5ab; min-width: 36px; text-align: center; }
+  #text-color-picker {
+    width: 32px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* Admin Panel */
+  #admin-panel {
+    max-width: 460px;
+    margin: 14px auto;
+    background: #151e30;
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  #admin-panel h2 {
+    color: #f3e5ab;
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .section-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.22);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cat-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .cat-btn.active {
+    background: linear-gradient(135deg, #d4af37, #aa8020);
+    color: #0d131f;
+    border-color: #fff;
+  }
+  .preset-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .preset-item-btn {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .preset-item-btn.active { background: #0284c7; color: #fff; font-weight: 700; }
+  label.field-lbl {
+    display: block;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin: 8px 0 4px;
+  }
+  input[type="text"], input[type="datetime-local"], textarea, select.admin-select {
+    width: 100%;
+    background: #0b1120;
+    color: #fff;
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    direction: ltr;
+  }
+  textarea { height: 85px; resize: vertical; }
+  .btn-gold {
+    width: 100%;
+    background: linear-gradient(135deg, #d4af37, #b48a28);
+    color: #0d131f;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-blue {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-outline {
+    width: 100%;
+    background: transparent;
+    color: #f3e5ab;
+    border: 1px dashed #d4af37;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Invitation Wrapper & Cards */
+  #invitation-stage {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  .card-page {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #faf6ee;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.65);
+    border: 1px solid rgba(212,175,55,0.4);
+  }
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Page Controls */
+  .page-controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 50;
+    display: flex;
+    gap: 5px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 5px 7px;
+    border-radius: 10px;
+    border: 1px solid rgba(212,175,55,0.5);
+  }
+  .page-controls button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Door / Cover Overlay */
+  #door-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .door-half {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.1s ease;
+  }
+  .door-half img {
+    position: absolute;
+    top: 0;
+    width: 200%;
+    height: 100%;
+    object-fit: cover;
+    max-width: none;
+  }
+  .door-right img { right: 0; }
+  .door-left img { left: 0; }
+  #door-overlay.opened .door-right { transform: translateX(102%); }
+  #door-overlay.opened .door-left { transform: translateX(-102%); }
+  #door-overlay.opened { pointer-events: none; }
+
+  .door-btn-open {
+    position: absolute;
+    bottom: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 35;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f3e5ab;
+    border: 1.5px solid #d4af37;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: opacity 0.5s;
+  }
+  #door-overlay.opened .door-btn-open { opacity: 0; pointer-events: none; }
+
+  /* Free Draggable & Editable Items */
+  .editable-item {
+    position: absolute;
+    z-index: 20;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    padding: 3px 6px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.5;
+    min-width: 30px;
+  }
+  .editable-item.selected {
+    outline: 2px dashed #d4af37;
+    background: rgba(212, 175, 55, 0.12);
+  }
+
+  /* Photo Frame Page 2 */
+  .guest-photo-box {
+    position: absolute;
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #d4af37;
+    z-index: 15;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .guest-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Calendar Grid Page 3 */
+  .calendar-wrapper {
+    position: absolute;
+    top: 29%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    z-index: 15;
+    direction: rtl;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c3545;
+  }
+  .cal-cell {
+    position: relative;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-heart {
+    position: absolute;
+    font-size: 24px;
+    line-height: 1;
+    z-index: -1;
+    opacity: 0.85;
+    animation: pulseHeart 1.6s infinite;
+  }
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+  }
+
+  /* Countdown Boxes */
+  .countdown-container {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    z-index: 18;
+  }
+  .cd-box {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid #d4af37;
+    border-radius: 10px;
+    padding: 6px 2px;
+    text-align: center;
+    position: relative;
+    min-height: 56px;
+  }
+  .cd-num {
+    position: relative !important;
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .cd-lbl {
+    position: relative !important;
+    display: block;
+    font-size: 11px;
+    color: #475569;
+  }
+
+  /* Map Box Page 4 */
+  .map-box {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 76%;
+    height: 30%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+    z-index: 15;
+  }
+  .map-box img { width: 100%; height: 100%; object-fit: cover; }
+  .map-btn {
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: #1e3a8a;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid #d4af37;
+  }
+
+  /* RSVP Button Page 6 */
+  .rsvp-btn {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 22px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(22,163,74,0.4);
+  }
+
+  /* Music Button */
+  #music-btn {
+    position: fixed;
+    bottom: 72px;
+    right: 16px;
+    z-index: 9990;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #d4af37;
+    border: 1.5px solid #d4af37;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+
+  /* Bottom Copy Bar */
+  #bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0f172a;
+    border-top: 1px solid #d4af37;
+    padding: 10px 14px;
+    z-index: 9995;
+    display: flex;
+    justify-content: center;
+  }
+  #copy-client-btn {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Client Mode */
+  body.client-mode #admin-panel,
+  body.client-mode #font-toolbar,
+  body.client-mode .page-controls,
+  body.client-mode #bottom-bar {
+    display: none !important;
+  }
+  body.client-mode {
+    padding-bottom: 20px;
+  }
+  body.client-mode .editable-item {
+    cursor: default !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Draggable Toolbar -->
+<div id="font-toolbar">
+  <span id="toolbar-drag" title="ڕاکێشانی شریتەکە">⠿</span>
+  <button type="button" onclick="changeFontSize(-1)">A-</button>
+  <span id="font-size-display">18px</span>
+  <button type="button" onclick="changeFontSize(1)">A+</button>
+  <select id="font-family-select" onchange="changeFontFamily(this.value)">
+    <option value="'Noto Kufi Arabic', sans-serif">Noto Kufi</option>
+    <option value="'Amiri', serif">Amiri شاهانە</option>
+    <option value="'Cairo', sans-serif">Cairo</option>
+    <option value="'Tajawal', sans-serif">Tajawal</option>
+    <option value="'Vazirmatn', sans-serif">Vazirmatn</option>
+    <option value="'Readex Pro', sans-serif">Readex Pro</option>
+    <option value="'Changa', sans-serif">Changa</option>
+    <option value="'Aref Ruqaa', serif">Aref Ruqaa ڕوقعه</option>
+    <option value="'Lalezar', cursive">Lalezar</option>
+    <option value="'Almarai', sans-serif">Almarai</option>
+    <option value="'El Messiri', sans-serif">El Messiri</option>
+    <option value="'Noto Naskh Arabic', serif">Noto Naskh</option>
+    <option value="'Reem Kufi', sans-serif">Reem Kufi</option>
+    <option value="'Rakkas', serif">Rakkas</option>
+    <option value="'Mirza', serif">Mirza</option>
+    <option value="'Scheherazade New', serif">Scheherazade</option>
+    <option value="'Great Vibes', cursive">Great Vibes (EN)</option>
+    <option value="'Alex Brush', cursive">Alex Brush (EN)</option>
+    <option value="'Allura', cursive">Allura (EN)</option>
+    <option value="'Parisienne', cursive">Parisienne (EN)</option>
+    <option value="'Dancing Script', cursive">Dancing Script (EN)</option>
+    <option value="'Sacramento', cursive">Sacramento (EN)</option>
+    <option value="'Pacifico', cursive">Pacifico (EN)</option>
+    <option value="'Cinzel', serif">Cinzel (EN)</option>
+    <option value="'Playfair Display', serif">Playfair (EN)</option>
+  </select>
+  <input type="color" id="text-color-picker" value="#2c3545" oninput="changeTextColor(this.value)" title="ڕەنگی نووسین">
+  <button type="button" onclick="nudgeSelected(0, -4)">⬆</button>
+  <button type="button" onclick="nudgeSelected(0, 4)">⬇</button>
+  <button type="button" onclick="nudgeSelected(-4, 0)">⬅</button>
+  <button type="button" onclick="nudgeSelected(4, 0)">➡</button>
+  <button type="button" onclick="closeToolbar()" style="background:#991b1b;">✕</button>
+</div>
+
+<!-- Admin Control Panel -->
+<div id="admin-panel">
+  <h2>⚙️ ستۆدیۆی دروستکردنی بانگهێشتنامە</h2>
+
+  <!-- Saved Designs Vault -->
+  <div class="section-box">
+    <span class="section-title">📂 خەزێنەی دیزاینەکانم</span>
+    <div class="cat-tabs">
+      <button type="button" class="cat-btn active" onclick="selectCategory('grad', this)">🎓 دەرچوون</button>
+      <button type="button" class="cat-btn" onclick="selectCategory('henna', this)">🌿 خەنەبەندان</button>
+      <button type="button" class="cat-btn" onclick="selectCategory('wedding', this)">💍 ژن هێنان</button>
+      <button type="button" class="cat-btn" onclick="selectCategory('birthday', this)">🎂 لەدایکبوون</button>
+    </div>
+    <div id="preset-buttons-area" class="preset-list"></div>
+
+    <button type="button" class="btn-outline" onclick="toggleAddForm()">➕ زیادکردنی دیزاینی نوێ بە کۆد</button>
+    <div id="add-design-form" style="display:none; margin-top:10px; border-top:1px solid rgba(255,255,255,0.1); padding-top:8px;">
+      <label class="field-lbl">بەشەکە هەڵبژێرە:</label>
+      <select id="new-design-cat" class="admin-select" style="direction:rtl;">
+        <option value="grad">🎓 دەرچوون</option>
+        <option value="henna">🌿 خەنەبەندان</option>
+        <option value="wedding">💍 ژن هێنان</option>
+        <option value="birthday">🎂 لەدایکبوون</option>
+      </select>
+      <label class="field-lbl">ناوی دیزاینەکە (بۆ نموونە: خەنەبەندان ١):</label>
+      <input type="text" id="new-design-name" style="direction:rtl;" placeholder="ناوی دیزاین بنووسە...">
+      <label class="field-lbl">کۆدی تایبەتی دیزاینەکە (لێرە پەیستی بکە):</label>
+      <textarea id="new-design-code" placeholder="کۆدی HTMLـی دیزاینەکە لێرە دابنێ..."></textarea>
+      <button type="button" class="btn-gold" onclick="saveNewDesign()">💾 پاشەکەوتکردنی دیزاین</button>
+    </div>
+    <button type="button" class="btn-blue" onclick="exportFullHtmlFile()">💾 دابەزاندنی فایلی index.html بە هەموو دیزاینەکانەوە</button>
+  </div>
+
+  <!-- Event & Client Settings -->
+  <div class="section-box">
+    <span class="section-title">📝 ڕێکخستنەکانی کڕیار و وێنەکان</span>
+    <label class="field-lbl">بەروار و کاتی ئاهەنگ (دڵەکە و کاتژمێرەکە خۆکارانە دەگۆڕێت):</label>
+    <input type="datetime-local" id="event-datetime" value="2026-12-28T16:00" onchange="updateEventDateTime()">
+
+    <label class="field-lbl">گۆڕینی وێنەی بەرگ و دەرگاکە (پەڕەی دەستپێک):</label>
+    <input type="text" id="inp-door-img" value="https://files.catbox.moe/5uonr4.jpeg" oninput="updateImage('door', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی پەڕەی دووەم (وێنەی کەسەکە):</label>
+    <input type="text" id="inp-guest-img" value="https://files.catbox.moe/uvuipk.jpeg" oninput="updateImage('guest', this.value)">
+
+    <label class="field-lbl">گۆڕینی باکگراوندی پەڕەی ٢ (بانگهێشتنامە):</label>
+    <input type="text" id="inp-p2-bg" value="https://files.catbox.moe/rhnsfs.jpeg" oninput="updateImage('p2', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی پەڕەی ٣ (ڕۆژژمێر و کاتژمێر):</label>
+    <input type="text" id="inp-p3-bg" value="https://files.catbox.moe/nxj2gd.jpeg" oninput="updateImage('p3', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی پەڕەی ٤ (باکگراوندی نەخشە):</label>
+    <input type="text" id="inp-p4-bg" value="https://files.catbox.moe/ebrac5.jpeg" oninput="updateImage('p4', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی ناو چوارگۆشەی نەخشەکە:</label>
+    <input type="text" id="inp-map-img" value="https://files.catbox.moe/d4kiru.jpeg" oninput="updateImage('map', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی پەڕەی ٥ (شیعر):</label>
+    <input type="text" id="inp-p5-bg" value="https://files.catbox.moe/ebrac5.jpeg" oninput="updateImage('p5', this.value)">
+
+    <label class="field-lbl">گۆڕینی وێنەی پەڕەی ٦ (پشتڕاستکردنەوەی ئامادەبوون):</label>
+    <input type="text" id="inp-p6-bg" value="https://files.catbox.moe/d4kiru.jpeg" oninput="updateImage('p6', this.value)">
+
+    <label class="field-lbl">گۆڕینی لۆکەیشن (نەخشەی Google Maps):</label>
+    <input type="text" id="inp-map-url" value="https://www.google.com/maps/search/?api=1&query=Hawari+Shar+Park+Sulaymaniyah" oninput="document.getElementById('map-link-btn').href = this.value">
+
+    <label class="field-lbl">ژمارە مۆبایل (واتساپ) یان ئیمێڵی کڕیار:</label>
+    <input type="text" id="inp-whatsapp" value="9647700000000">
+
+    <label class="field-lbl">دانانی موزیک (لینکی MP3 لە Catbox):</label>
+    <input type="text" id="inp-music" placeholder="https://files.catbox.moe/xxxx.mp3" oninput="document.getElementById('bg-music').src = this.value">
+  </div>
+</div>
+
+<!-- Main Invitation Stage -->
+<div id="invitation-stage">
+
+  <!-- Page 1: Cover / Door -->
+  <div class="card-page" id="page-1">
+    <div class="page-controls">
+      <button type="button" onclick="toggleDoorPreview()">🚪 کردنەوە/داخستن</button>
+      <button type="button" onclick="addTextToPage('page-1')">✏️ نووسین</button>
+    </div>
+    <img id="img-p1-bg" class="card-bg" src="https://files.catbox.moe/rhnsfs.jpeg" alt="">
+    <div id="door-overlay" onclick="openDoor()">
+      <div class="door-half door-right"><img id="img-door-r" src="https://files.catbox.moe/5uonr4.jpeg" alt=""></div>
+      <div class="door-half door-left"><img id="img-door-l" src="https://files.catbox.moe/5uonr4.jpeg" alt=""></div>
+      <button type="button" class="door-btn-open">کردنەوەی بانگهێشتنامە ✨</button>
+    </div>
+    <div class="editable-item" contenteditable="true" style="top:38%; left:50%; transform:translateX(-50%); font-size:28px; font-weight:700; color:#d4af37; width:85%;">ئاهەنگی لانە</div>
+    <div class="editable-item" contenteditable="true" style="top:48%; left:50%; transform:translateX(-50%); font-size:17px; color:#2c3545; width:85%;">دەرچووی زانکۆی سلێمانی</div>
+  </div>
+
+  <!-- Page 2: Invitation Details -->
+  <div class="card-page" id="page-2">
+    <div class="page-controls">
+      <button type="button" onclick="movePage(this, -1)">⬆️</button>
+      <button type="button" onclick="movePage(this, 1)">⬇️</button>
+      <button type="button" onclick="addTextToPage('page-2')">✏️</button>
+    </div>
+    <img id="img-p2-bg" class="card-bg" src="https://files.catbox.moe/rhnsfs.jpeg" alt="">
+    <div class="guest-photo-box">
+      <img id="img-guest" src="https://files.catbox.moe/uvuipk.jpeg" alt="">
+    </div>
+    <div class="editable-item" contenteditable="true" style="top:54%; left:50%; transform:translateX(-50%); font-size:18px; color:#2c3545; width:85%;">بەوپەڕی خۆشحاڵییەوە</div>
+    <div class="editable-item" contenteditable="true" style="top:61%; left:50%; transform:translateX(-50%); font-size:17px; color:#2c3545; width:85%;">بانگهێشتتان دەکەین بۆ ئاهەنگی دەرچوونی</div>
+    <div class="editable-item" contenteditable="true" style="top:69%; left:50%; transform:translateX(-50%); font-size:32px; font-weight:700; color:#1e3a8a; width:85%;">لانە</div>
+  </div>
+
+  <!-- Page 3: Calendar & Countdown -->
+  <div class="card-page" id="page-3">
+    <div class="page-controls">
+      <button type="button" onclick="movePage(this, -1)">⬆️</button>
+      <button type="button" onclick="movePage(this, 1)">⬇️</button>
+      <button type="button" onclick="addTextToPage('page-3')">✏️</button>
+    </div>
+    <img id="img-p3-bg" class="card-bg" src="https://files.catbox.moe/nxj2gd.jpeg" alt="">
+    <div class="editable-item" contenteditable="true" style="top:19%; left:50%; transform:translateX(-50%); font-size:20px; font-weight:700; color:#1e3a8a; width:85%;">کانوونی یەکەم ٢٠٢٦</div>
+
+    <div class="calendar-wrapper">
+      <div class="cal-grid" id="calendar-grid"></div>
+    </div>
+
+    <div class="editable-item" id="event-time-text" contenteditable="true" style="top:56%; left:50%; transform:translateX(-50%); font-size:16px; font-weight:700; color:#2c3545; width:85%;">کاتژمێر: ٤:٠٠ی ئێوارە</div>
+    <div class="editable-item" contenteditable="true" style="top:61%; left:50%; transform:translateX(-50%); font-size:15px; color:#2c3545; width:85%;">پارکی هەواری شار</div>
+    <div class="editable-item" contenteditable="true" style="top:67%; left:50%; transform:translateX(-50%); font-size:14px; font-weight:700; color:#b48a28; width:85%;">ماوە بۆ ئاهەنگەکە</div>
+
+    <div class="countdown-container">
+      <div class="cd-box">
+        <span class="editable-item cd-num" id="cd-days" contenteditable="true">00</span>
+        <span class="editable-item cd-lbl" contenteditable="true">ڕۆژ</span>
+      </div>
+      <div class="cd-box">
+        <span class="editable-item cd-num" id="cd-hours" contenteditable="true">00</span>
+        <span class="editable-item cd-lbl" contenteditable="true">کاتژمێر</span>
+      </div>
+      <div class="cd-box">
+        <span class="editable-item cd-num" id="cd-mins" contenteditable="true">00</span>
+        <span class="editable-item cd-lbl" contenteditable="true">خولەک</span>
+      </div>
+      <div class="cd-box">
+        <span class="editable-item cd-num" id="cd-secs" contenteditable="true">00</span>
+        <span class="editable-item cd-lbl" contenteditable="true">چرکە</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4: Location & Map -->
+  <div class="card-page" id="page-4">
+    <div class="page-controls">
+      <button type="button" onclick="movePage(this, -1)">⬆️</button>
+      <button type="button" onclick="movePage(this, 1)">⬇️</button>
+      <button type="button" onclick="addTextToPage('page-4')">✏️</button>
+    </div>
+    <img id="img-p4-bg" class="card-bg" src="https://files.catbox.moe/ebrac5.jpeg" alt="">
+    <div class="editable-item" contenteditable="true" style="top:20%; left:50%; transform:translateX(-50%); font-size:22px; font-weight:700; color:#1e3a8a; width:85%;">ناونیشانی ئاهەنگ</div>
+    <div class="editable-item" contenteditable="true" style="top:27%; left:50%; transform:translateX(-50%); font-size:15px; color:#2c3545; width:85%;">پارکی هەواری شار - مەسرەحی ڕۆم</div>
+    <div class="map-box">
+      <img id="img-map-preview" src="https://files.catbox.moe/d4kiru.jpeg" alt="">
+    </div>
+    <a id="map-link-btn" class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hawari+Shar+Park+Sulaymaniyah" target="_blank">📍 کردنەوە لە نەخشە</a>
+  </div>
+
+  <!-- Page 5: Poem -->
+  <div class="card-page" id="page-5">
+    <div class="page-controls">
+      <button type="button" onclick="movePage(this, -1)">⬆️</button>
+      <button type="button" onclick="movePage(this, 1)">⬇️</button>
+      <button type="button" onclick="addTextToPage('page-5')">✏️</button>
+    </div>
+    <img id="img-p5-bg" class="card-bg" src="https://files.catbox.moe/ebrac5.jpeg" alt="">
+    <div class="editable-item" contenteditable="true" style="top:32%; left:50%; transform:translateX(-50%); font-size:16px; color:#2c3545; width:86%;">چەندین وەرزمان بەڕێ کرد بە شەونخونی و بێداری</div>
+    <div class="editable-item" contenteditable="true" style="top:40%; left:50%; transform:translateX(-50%); font-size:16px; color:#2c3545; width:86%;">ئەمڕۆ گوڵی سەرکەوتنمان چنی بەوپەڕی دیاری</div>
+    <div class="editable-item" contenteditable="true" style="top:48%; left:50%; transform:translateX(-50%); font-size:16px; color:#2c3545; width:86%;">شکۆی زانست لە بەرتایە و ئاسۆی ژیانت ڕووناکە</div>
+    <div class="editable-item" contenteditable="true" style="top:56%; left:50%; transform:translateX(-50%); font-size:16px; font-weight:700; color:#1e3a8a; width:86%;">پیرۆزە لێت ئەی «لانە»، دڵمان بە تۆ ڕووناکە</div>
+  </div>
+
+  <!-- Page 6: RSVP -->
+  <div class="card-page" id="page-6">
+    <div class="page-controls">
+      <button type="button" onclick="movePage(this, -1)">⬆️</button>
+      <button type="button" onclick="movePage(this, 1)">⬇️</button>
+      <button type="button" onclick="addTextToPage('page-6')">✏️</button>
+    </div>
+    <img id="img-p6-bg" class="card-bg" src="https://files.catbox.moe/d4kiru.jpeg" alt="">
+    <div class="editable-item" contenteditable="true" style="top:25%; left:50%; transform:translateX(-50%); font-size:22px; font-weight:700; color:#1e3a8a; width:85%;">ئامادەبوونتان پشتڕاست بکەنەوە</div>
+    <div class="editable-item" contenteditable="true" style="top:35%; left:50%; transform:translateX(-50%); font-size:15px; color:#2c3545; width:85%;">تکایە پێمان بڵێن کە بەشدار دەبن</div>
+    <button type="button" class="rsvp-btn" onclick="sendWhatsAppRSVP()">✉ پشتڕاستکردنەوە</button>
+    <div class="editable-item" contenteditable="true" style="top:65%; left:50%; transform:translateX(-50%); font-size:16px; color:#2c3545; width:85%;">بە خۆشەویستییەوە چاوەڕێی بینینتانین</div>
+  </div>
+
+</div>
+
+<audio id="bg-music" loop></audio>
+<button type="button" id="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div id="bottom-bar">
+  <button type="button" id="copy-client-btn" onclick="copyClientCode()">📋 کۆپیکردنی کۆدی ئامادەی کڕیار</button>
+</div>
+
+<script id="saved-vault-data" type="application/json">
+{
+  "grad": [
+    { "name": "دیزاینی سەرەکی دەرچوون", "code": "" }
+  ],
+  "henna": [],
+  "wedding": [],
+  "birthday": []
+}
+</script>
+
+<script>
+  let selectedEl = null;
+  let currentCat = 'grad';
+  let vaultData = { grad: [], henna: [], wedding: [], birthday: [] };
+
+  try {
+    const rawVault = document.getElementById('saved-vault-data').textContent;
+    vaultData = JSON.parse(rawVault);
+    const localSaved = localStorage.getItem('shahana_vault_v1');
+    if (localSaved) {
+      const parsed = JSON.parse(localSaved);
+      ['grad','henna','wedding','birthday'].forEach(k => {
+        if (parsed[k] && parsed[k].length) vaultData[k] = parsed[k];
+      });
+    }
+  } catch (e) {}
+
+  function renderPresets() {
+    const area = document.getElementById('preset-buttons-area');
+    if (!area) return;
+    area.innerHTML = '';
+    const list = vaultData[currentCat] || [];
+    if (list.length === 0) {
+      area.innerHTML = '<span style="font-size:12px; color:#94a3b8;">هێشتا هیچ دیزاینێک بۆ ئەم بەشە زیاد نەکراوە.</span>';
+      return;
+    }
+    list.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-item-btn';
+      btn.textContent = item.name;
+      btn.onclick = () => applySavedDesign(currentCat, idx);
+      area.appendChild(btn);
+    });
+  }
+
+  function selectCategory(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderPresets();
+  }
+
+  function toggleAddForm() {
+    const f = document.getElementById('add-design-form');
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function saveNewDesign() {
+    const cat = document.getElementById('new-design-cat').value;
+    const name = document.getElementById('new-design-name').value.trim();
+    const code = document.getElementById('new-design-code').value.trim();
+    if (!name) { alert('تکایە ناوی دیزاینەکە بنووسە!'); return; }
+    if (!vaultData[cat]) vaultData[cat] = [];
+    vaultData[cat].push({ name: name, code: code });
+    localStorage.setItem('shahana_vault_v1', JSON.stringify(vaultData));
+    document.getElementById('new-design-name').value = '';
+    document.getElementById('new-design-code').value = '';
+    document.getElementById('add-design-form').style.display = 'none';
+    currentCat = cat;
+    renderPresets();
+    alert('دیزاینەکە بە سەرکەوتوویی پاشەکەوت کرا!');
+  }
+
+  function applySavedDesign(cat, idx) {
+    const item = vaultData[cat][idx];
+    if (!item) return;
+    if (!item.code) {
+      alert('ئەمە دیزاینە سەرەکییەکەی ئێستایە.');
+      return;
+    }
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(item.code, 'text/html');
+    const newStage = doc.getElementById('invitation-stage');
+    if (newStage) {
+      document.getElementById('invitation-stage').innerHTML = newStage.innerHTML;
+      initAllEditable();
+      buildCalendar();
+    } else {
+      document.getElementById('invitation-stage').innerHTML = item.code;
+      initAllEditable();
+    }
+  }
+
+  function exportFullHtmlFile() {
+    document.getElementById('saved-vault-data').textContent = JSON.stringify(vaultData, null, 2);
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+  }
+
+  /* Door Control */
+  function openDoor() {
+    const door = document.getElementById('door-overlay');
+    if (door) door.classList.add('opened');
+    const audio = document.getElementById('bg-music');
+    if (audio && audio.src && audio.paused) {
+      audio.play().catch(()=>{});
+    }
+  }
+  function toggleDoorPreview() {
+    const door = document.getElementById('door-overlay');
+    if (door) door.classList.toggle('opened');
+  }
+
+  /* Images Update */
+  function updateImage(type, url) {
+    if (!url) return;
+    if (type === 'door') {
+      document.getElementById('img-door-r').src = url;
+      document.getElementById('img-door-l').src = url;
+    } else if (type === 'guest') {
+      document.getElementById('img-guest').src = url;
+    } else if (type === 'p2') {
+      document.getElementById('img-p1-bg').src = url;
+      document.getElementById('img-p2-bg').src = url;
+    } else if (type === 'p3') {
+      document.getElementById('img-p3-bg').src = url;
+    } else if (type === 'p4') {
+      document.getElementById('img-p4-bg').src = url;
+    } else if (type === 'map') {
+      document.getElementById('img-map-preview').src = url;
+    } else if (type === 'p5') {
+      document.getElementById('img-p5-bg').src = url;
+    } else if (type === 'p6') {
+      document.getElementById('img-p6-bg').src = url;
+    }
+  }
+
+  /* Free Touch Drag + Select for Text & Countdown Items */
+  function bindEditable(el) {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
+
+    let startX = 0, startY = 0, origLeft = 0, origTop = 0, isDragging = false;
+
+    const onStart = (e) => {
+      if (document.body.classList.contains('client-mode')) return;
+      selectEditable(el);
+      const pt = e.touches ? e.touches[0] : e;
+      startX = pt.clientX;
+      startY = pt.clientY;
+      origLeft = el.offsetLeft;
+      origTop = el.offsetTop;
+      isDragging = false;
+    };
+
+    const onMove = (e) => {
+      if (document.body.classList.contains('client-mode')) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - startX;
+      const dy = pt.clientY - startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        isDragging = true;
+        if (e.cancelable) e.preventDefault();
+        if (el.classList.contains('cd-num') || el.classList.contains('cd-lbl')) {
+          const curTx = parseFloat(el.dataset.tx || 0) + dx;
+          const curTy = parseFloat(el.dataset.ty || 0) + dy;
+          el.dataset.tx = curTx;
+          el.dataset.ty = curTy;
+          el.style.transform = `translate(${curTx}px, ${curTy}px)`;
+          startX = pt.clientX;
+          startY = pt.clientY;
+        } else {
+          el.style.transform = 'none';
+          el.style.left = (origLeft + dx) + 'px';
+          el.style.top = (origTop + dy) + 'px';
+        }
+      }
+    };
+
+    el.addEventListener('touchstart', onStart, { passive: false });
+    el.addEventListener('touchmove', onMove, { passive: false });
+    el.addEventListener('mousedown', (e) => {
+      onStart(e);
+      const mm = (ev) => onMove(ev);
+      const mu = () => {
+        window.removeEventListener('mousemove', mm);
+        window.removeEventListener('mouseup', mu);
+      };
+      window.addEventListener('mousemove', mm);
+      window.addEventListener('mouseup', mu);
+    });
+    el.addEventListener('click', (e) => {
+      if (!isDragging) selectEditable(el);
+    });
+  }
+
+  function initAllEditable() {
+    document.querySelectorAll('.editable-item').forEach(bindEditable);
+  }
+
+  function selectEditable(el) {
+    document.querySelectorAll('.editable-item').forEach(i => i.classList.remove('selected'));
+    selectedEl = el;
+    el.classList.add('selected');
+    const tb = document.getElementById('font-toolbar');
+    tb.style.display = 'flex';
+    const cs = window.getComputedStyle(el);
+    const sz = parseInt(cs.fontSize) || 18;
+    document.getElementById('font-size-display').textContent = sz + 'px';
+    document.getElementById('text-color-picker').value = rgbToHex(cs.color);
+  }
+
+  function closeToolbar() {
+    document.getElementById('font-toolbar').style.display = 'none';
+    if (selectedEl) selectedEl.classList.remove('selected');
+    selectedEl = null;
+  }
+
+  function changeFontSize(delta) {
+    if (!selectedEl) return;
+    const cur = parseInt(window.getComputedStyle(selectedEl).fontSize) || 18;
+    const next = Math.max(8, Math.min(80, cur + delta));
+    selectedEl.style.fontSize = next + 'px';
+    document.getElementById('font-size-display').textContent = next + 'px';
+  }
+
+  function changeFontFamily(fontVal) {
+    if (!selectedEl) return;
+    selectedEl.style.fontFamily = fontVal;
+  }
+
+  function changeTextColor(hex) {
+    if (!selectedEl) return;
+    selectedEl.style.setProperty('color', hex, 'important');
+  }
+
+  function nudgeSelected(dx, dy) {
+    if (!selectedEl) return;
+    if (selectedEl.classList.contains('cd-num') || selectedEl.classList.contains('cd-lbl')) {
+      const curTx = parseFloat(selectedEl.dataset.tx || 0) + dx;
+      const curTy = parseFloat(selectedEl.dataset.ty || 0) + dy;
+      selectedEl.dataset.tx = curTx;
+      selectedEl.dataset.ty = curTy;
+      selectedEl.style.transform = `translate(${curTx}px, ${curTy}px)`;
+    } else {
+      const left = selectedEl.offsetLeft;
+      const top = selectedEl.offsetTop;
+      selectedEl.style.transform = 'none';
+      selectedEl.style.left = (left + dx) + 'px';
+      selectedEl.style.top = (top + dy) + 'px';
+    }
+  }
+
+  function rgbToHex(rgb) {
+    const m = rgb.match(/\d+/g);
+    if (!m || m.length < 3) return '#2c3545';
+    return '#' + [m[0], m[1], m[2]].map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
+  }
+
+  /* Draggable Floating Toolbar */
+  (function initToolbarDrag() {
+    const tb = document.getElementById('font-toolbar');
+    const handle = document.getElementById('toolbar-drag');
+    let sx = 0, sy = 0, ox = 0, oy = 0;
+    const startDrag = (e) => {
+      const pt = e.touches ? e.touches[0] : e;
+      sx = pt.clientX;
+      sy = pt.clientY;
+      ox = tb.offsetLeft;
+      oy = tb.offsetTop;
+      if (e.cancelable) e.preventDefault();
+    };
+    const moveDrag = (e) => {
+      const pt = e.touches ? e.touches[0] : e;
+      tb.style.transform = 'none';
+      tb.style.left = (ox + (pt.clientX - sx)) + 'px';
+      tb.style.top = (oy + (pt.clientY - sy)) + 'px';
+      if (e.cancelable) e.preventDefault();
+    };
+    handle.addEventListener('touchstart', startDrag, { passive: false });
+    handle.addEventListener('touchmove', moveDrag, { passive: false });
+    handle.addEventListener('mousedown', (e) => {
+      startDrag(e);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', () => window.removeEventListener('mousemove', moveDrag), { once: true });
+    });
+  })();
+
+  /* Add Text & Reorder Pages */
+  function addTextToPage(pageId) {
+    const page = document.getElementById(pageId);
+    if (!page) return;
+    const div = document.createElement('div');
+    div.className = 'editable-item';
+    div.contentEditable = 'true';
+    div.textContent = 'نووسینی نوێ';
+    div.style.top = '45%';
+    div.style.left = '35%';
+    div.style.fontSize = '18px';
+    div.style.color = '#1e3a8a';
+    page.appendChild(div);
+    bindEditable(div);
+    selectEditable(div);
+  }
+
+  function movePage(btn, dir) {
+    const card = btn.closest('.card-page');
+    const parent = card.parentNode;
+    if (dir === -1 && card.previousElementSibling && card.previousElementSibling.id !== 'page-1') {
+      parent.insertBefore(card, card.previousElementSibling);
+    } else if (dir === 1 && card.nextElementSibling) {
+      parent.insertBefore(card.nextElementSibling, card);
+    }
+  }
+
+  /* Calendar & Countdown */
+  const kurdishDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toKuNum(n) {
+    return String(n).replace(/\d/g, d => kurdishDigits[d]);
+  }
+
+  function buildCalendar() {
+    const grid = document.getElementById('calendar-grid');
+    if (!grid) return;
+    const dtVal = document.getElementById('event-datetime').value || '2026-12-28T16:00';
+    const d = new Date(dtVal);
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    const targetDay = d.getDate();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDay = new Date(year, month, 1).getDay();
+
+    grid.innerHTML = '';
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell';
+      grid.appendChild(empty);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      cell.textContent = toKuNum(day);
+      if (day === targetDay) {
+        const heart = document.createElement('span');
+        heart.className = 'cal-heart';
+        heart.textContent = '💙';
+        cell.appendChild(heart);
+      }
+      grid.appendChild(cell);
+    }
+  }
+
+  function updateEventDateTime() {
+    buildCalendar();
+    updateCountdown();
+  }
+
+  function updateCountdown() {
+    const dtVal = document.getElementById('event-datetime') ? document.getElementById('event-datetime').value : '2026-12-28T16:00';
+    const target = new Date(dtVal).getTime();
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    const elD = document.getElementById('cd-days');
+    const elH = document.getElementById('cd-hours');
+    const elM = document.getElementById('cd-mins');
+    const elS = document.getElementById('cd-secs');
+    if (elD) elD.textContent = String(days).padStart(2, '0');
+    if (elH) elH.textContent = String(hours).padStart(2, '0');
+    if (elM) elM.textContent = String(mins).padStart(2, '0');
+    if (elS) elS.textContent = String(secs).padStart(2, '0');
+  }
+
+  /* Music & WhatsApp */
+  function toggleMusic() {
+    const audio = document.getElementById('bg-music');
+    if (!audio || !audio.src) {
+      alert('تکایە سەرەتا لینکی MP3 لە بەشی ڕێکخستنەکان دابنێ.');
+      return;
+    }
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+
+  function sendWhatsAppRSVP() {
+    const num = document.getElementById('inp-whatsapp').value.trim();
+    const msg = encodeURIComponent('سڵاو، ئامادەبوونی خۆم بۆ ئاهەنگەکە پشتڕاست دەکەمەوە.');
+    if (num.includes('@')) {
+      window.location.href = `mailto:${num}?subject=RSVP&body=${msg}`;
+    } else {
+      window.open(`https://wa.me/${num.replace(/[^0-9]/g, '')}?text=${msg}`, '_blank');
+    }
+  }
+
+  /* Copy Client Code */
+  function copyClientCode() {
+    closeToolbar();
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('body').classList.add('client-mode');
+    const door = clone.querySelector('#door-overlay');
+    if (door) door.classList.remove('opened');
+    clone.querySelectorAll('.editable-item').forEach(el => {
+      el.removeAttribute('contenteditable');
+      el.classList.remove('selected');
+    });
+    const finalCode = '<!DOCTYPE html>\n' + clone.outerHTML;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(finalCode).then(() => {
+        alert('✅ کۆدی ئامادەی کڕیار بە سەرکەوتوویی کۆپی کرا!');
+      }).catch(() => fallbackCopy(finalCode));
+    } else {
+      fallbackCopy(finalCode);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('✅ کۆدی ئامادەی کڕیار بە سەرکەوتوویی کۆپی کرا!');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderPresets();
+    initAllEditable();
+    buildCalendar();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+</script>
+</body>
+</html>
